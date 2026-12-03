@@ -56,8 +56,16 @@
         {% if post.authors %}
           Authors: {{ post.authors }}<br>
         {% endif %}
-        Published in <i>{{ post.venue }}</i>,
-        {{ post.date | default: "1900-01-01" | date: "%B %Y" }}
+        Published in <i>{{ post.venue }}</i>{% unless page.url == '/publications/' %},{% endunless %}
+        {% if page.url == '/publications/' %}
+          {% if post.date %}
+            <br>
+            <strong>Date:</strong>
+            <time datetime="{{ post.date | date: '%Y-%m' }}">{{ post.date | date: "%B %Y" }}</time>
+          {% endif %}
+        {% else %}
+          {{ post.date | default: "1900-01-01" | date: "%B %Y" }}
+        {% endif %}
       </p>
 
     {% elsif post.date %}
